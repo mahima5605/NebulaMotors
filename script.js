@@ -15,16 +15,32 @@ const themeBtn =
 document.getElementById("themeBtn");
 if(themeBtn){
     themeBtn.addEventListener("click", () => {
-        document.body.classList.toggle(
-            "light-mode"
-        );
-        themeBtn.innerHTML =
-        document.body.classList.contains(
-            "light-mode"
-        )
-        ? "☀️"
-        : "🌙";
-    });
+
+    document.body.classList.toggle(
+        "light-mode"
+    );
+
+    themeBtn.innerHTML =
+    document.body.classList.contains(
+        "light-mode"
+    )
+    ?  '<i class="fa-solid fa-moon"></i>'
+    :  '<i class="fa-solid fa-sun"></i>';
+    const nav =
+    document.querySelector(
+        ".navbar-collapse"
+    );
+
+    if(nav &&
+       nav.classList.contains("show")){
+
+        new bootstrap
+        .Collapse(nav)
+        .hide();
+
+    }
+
+});
 }
 const counters =
 document.querySelectorAll(".counter");
@@ -86,8 +102,13 @@ if(topBtn){
 
 const carBox =
 document.querySelector(".car-box");
-
-if(carBox && heroCar){
+const heroCar =
+document.querySelector(".car-box img");
+if(
+    carBox &&
+    heroCar &&
+    window.innerWidth > 768
+){
 
     carBox.addEventListener(
         "mousemove",
@@ -158,8 +179,6 @@ if(bookingForm){
     );
 
 }
-
-
 const sliderTrack =
 document.querySelector(
 ".slide-track"
@@ -190,11 +209,8 @@ if(sliderTrack){
     );
 
 }
-
-
 const navbar =
 document.querySelector(".navbar");
-
 window.addEventListener(
     "scroll",
     ()=>{
@@ -210,39 +226,6 @@ window.addEventListener(
 
     }
 );
-
-
-const glow =
-document.createElement("div");
-
-glow.classList.add(
-"cursor-glow"
-);
-
-document.body.appendChild(glow);
-
-document.addEventListener(
-    "mousemove",
-    (e)=>{
-
-        glow.animate({
-
-            left:
-            e.pageX + "px",
-
-            top:
-            e.pageY + "px"
-
-        },{
-
-            duration:300,
-            fill:"forwards"
-
-        });
-
-    }
-);
-
 const ring =
 document.querySelector(".ring1");
 
@@ -268,7 +251,6 @@ if(ring){
     );
 
 }
-
 const reveals =
 document.querySelectorAll(
 
@@ -336,3 +318,30 @@ document.querySelectorAll(".nav-link").forEach(link=>{
     });
 
 });
+if(window.innerWidth > 768){
+    const glow =
+    document.createElement("div");
+
+    glow.classList.add(
+        "cursor-glow"
+    );
+
+    document.body.appendChild(glow);
+
+    document.addEventListener(
+        "mousemove",
+        (e)=>{
+            glow.animate({
+                left:e.pageX+"px",
+                top:e.pageY+"px"
+            },{
+                duration:300,
+                fill:"forwards"
+            });
+        }
+    );
+}
+localStorage.setItem(
+    "theme",
+    document.body.classList.contains("light-mode")
+);
