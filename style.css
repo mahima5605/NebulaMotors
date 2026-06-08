@@ -1369,21 +1369,43 @@ section::after{
 
     margin:auto;
 }
-
     .ring1,
     .ring2{
 
         display:none;
     }
+    .theme-btn{
+        margin:10px auto;
+        display:block;
+        position:static;
+    }
 }
 
 @media(max-width:768px){
+    .hero{
+        min-height:auto;
+        padding:120px 0 40px;
+    }
 
+    .car-box{
+        height:auto;
+        margin-top:20px;
+        margin-bottom:0;
+    }
+
+    .platform,
+    .ring1,
+    .ring2,
+    .ring3{
+        display:none;
+    }
     .hero h1{
 
         font-size:2.7rem;
     }
-
+    .car-box img{
+        max-width:90%;
+    }
     .specs h2,
     .features h2,
     .stats h2,
@@ -1392,13 +1414,11 @@ section::after{
 
         font-size:2.1rem;
     }
-
     .slide-track img{
 
         width:280px;
         height:190px;
     }
-
     .platform{
 
         width:260px;
@@ -1557,23 +1577,36 @@ section::after{
     opacity:1;
     transform:translateY(0);
 }
-.logo-circle{
-    display:inline-flex;
-    width:40px;
-    height:40px;
-    justify-content:center;
-    align-items:center;
-    border-radius:50%;
-    background:#00e5ff;
-    color:black;
-    font-weight:800;
-    margin-right:8px;
+.logo-img{
+    width:60px;
+    height:60px;
+    object-fit:contain;
+    transition:.4s;
+}
+
+.logo-img:hover{
+    transform:rotate(10deg) scale(1.08);
+}
+.navbar-toggler{
+    border:none;
+    box-shadow:none !important;
+}
+
+.navbar-toggler:focus{
+    box-shadow:none !important;
 }
 /* LIGHT THEME */
 
 .light-mode{
-    background:#f1f5f9;
-    color:#0f172a;
+    background:
+    linear-gradient(
+    135deg,
+    #ffffff,
+    #f1f5f9,
+    #e2e8f0
+    );
+
+    color:#111827;
 }
 
 /* remove blue glows */
@@ -1641,20 +1674,59 @@ section::after{
     background:white;
     border:1px solid #e2e8f0;
 }
+.light-mode .hero h1{
+
+    background:
+    linear-gradient(
+        90deg,
+        #0f172a,
+        #0284c7,
+        #06b6d4,
+        #0f172a
+    );
+
+    background-size:300%;
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:none;
+}
+
+.light-mode .hero p{
+    color:#475569;
+}
+
 .light-mode .hero-badge{
     background:#e0f2fe;
-    color:#0284c7;
-    border:1px solid #7dd3fc;
-}
-.light-mode .hero h1{
-    background:none;
-    color:#0f172a;
-    -webkit-text-fill-color:#0f172a;
-    text-shadow:none;
+    border:1px solid #38bdf8;
+    color:#0369a1;
 }
 .light-mode .navbar-brand{
     color:#0284c7 !important;
 }
 .light-mode .theme-btn{
     color:white;
+}
+.light-mode .navbar{
+
+    background:
+    rgba(255,255,255,.95);
+
+    border-bottom:
+    1px solid rgba(15,23,42,.08);
+
+}
+.light-mode .hero::before,
+.light-mode .hero::after{
+    display:none;
+}
+.light-mode .navbar-toggler{
+    border:1px solid #cbd5e1;
+}
+
+.light-mode .navbar-toggler-icon{
+    filter:invert(1);
 }
